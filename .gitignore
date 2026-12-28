@@ -5,7 +5,5 @@ esphome/**/*.bin
 esphome/**/*.elf
 esphome/**/*.firmware.bin
 
-# Gitpod/VS Code
-.gitpod/
+# VS Code
 .vscode/settings.json
-devcontainer.json

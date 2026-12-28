@@ -1,5 +1,5 @@
 {
-	"name": "ESPHome Gitpod",
+	"name": "ESPHome Cloud Builder",
 	"build": {
 		"context": ".",
 		"dockerfile": "Dockerfile"
@@ -10,5 +10,11 @@
 		}
 	},
 	"forwardPorts": [6052],
+	"portsAttributes": {
+		"6052": {
+			"label": "ESPHome Device Builder",
+			"onAutoForward": "openBrowser"
+		}
+	},
 	"postStartCommand": "docker compose up -d"
 }
