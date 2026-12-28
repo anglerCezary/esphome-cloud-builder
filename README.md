@@ -33,11 +33,14 @@ To repozytorium uruchamia **ESPHome Device Builder** (dawniej ESPHome Dashboard)
 Kliknij przycisk **Open in GitHub Codespaces** na górze strony i potwierdź utworzenie codespace'a. Możesz też użyć przycisku **Code → Codespaces → Create codespace on main**:
 
 <img width="900" alt="Tworzenie codespace'a na stronie repozytorium" src="https://github.com/user-attachments/assets/697140ab-390e-4d05-9f63-8b75f5727ec1" />
-<img width="900" alt="Uruchomiony codespace" src="https://github.com/user-attachments/assets/9742f883-eeaa-494a-b31f-8d512443fe3a" />
 
 ### 2. Poczekaj na dashboard
 
-Po kilku minutach ESPHome Device Builder powinien otworzyć się w nowej karcie. Jeśli tak się nie stanie, zezwól przeglądarce na wyskakujące okna albo wejdź w edytorze w zakładkę **Ports** i kliknij ikonę globusa przy porcie **6052**.
+Po kilku minutach ESPHome Device Builder powinien otworzyć się w nowej karcie. Jeśli tak się nie stanie, zezwól przeglądarce na wyskakujące okna albo wejdź w edytorze w zakładkę **Porty** (Ports), najedź na wiersz **ESPHome Device Builder (6052)** i kliknij ikonę globusa.
+
+<img width="900" alt="Edytor Codespaces z zakładką Porty i czatem agenta AI" src="docs/codespace.png" />
+
+Tak wygląda dashboard po pierwszym uruchomieniu:
 
 <img width="900" alt="ESPHome Device Builder po pierwszym uruchomieniu" src="docs/dashboard.png" />
 
@@ -87,11 +90,14 @@ api_key: "WKLEJ_KLUCZ"   # wygeneruj w terminalu: openssl rand -base64 32
 ### 4. Skompiluj i pobierz firmware
 
 1. Otwórz urządzenie w dashboardzie i kliknij **Instaluj** (Install).
-2. Wybierz **Download firmware binary**.
+2. Rozwiń **Opcje zaawansowane** (Advanced options) i wybierz **Download firmware binary**.
+
+   <img width="500" alt="Opcje zaawansowane, a potem Download firmware binary" src="docs/install.png" />
+
 3. Poczekaj na koniec kompilacji. Pierwsza trwa dłużej, bo pobierają się narzędzia ESP-IDF.
 4. Wybierz **Obraz fabryczny** (Factory image) i zapisz plik `.bin`.
 
-<img width="700" alt="Wybór pliku do pobrania po kompilacji" src="docs/download.png" />
+   <img width="700" alt="Wybór pliku do pobrania po kompilacji" src="docs/download.png" />
 
 Opcja **Aktualizacja OTA** służy do urządzeń, na których ESPHome już działa.
 

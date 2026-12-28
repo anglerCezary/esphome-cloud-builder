@@ -33,11 +33,14 @@ This repository runs **ESPHome Device Builder** (formerly the ESPHome Dashboard)
 Click **Open in GitHub Codespaces** at the top of this page and confirm. You can also use **Code → Codespaces → Create codespace on main**:
 
 <img width="900" alt="Creating a codespace from the repository page" src="https://github.com/user-attachments/assets/697140ab-390e-4d05-9f63-8b75f5727ec1" />
-<img width="900" alt="A running codespace" src="https://github.com/user-attachments/assets/9742f883-eeaa-494a-b31f-8d512443fe3a" />
 
 ### 2. Wait for the dashboard
 
-After a few minutes, ESPHome Device Builder should open in a new tab. If it doesn't, allow pop-ups in your browser, or open the **Ports** tab in the editor and click the globe icon next to port **6052**.
+After a few minutes, ESPHome Device Builder should open in a new tab. If it doesn't, allow pop-ups in your browser, or open the **Ports** tab in the editor, hover over the **ESPHome Device Builder (6052)** row and click the globe icon.
+
+<img width="900" alt="The Codespaces editor with the Ports tab and AI agent chat (Polish interface)" src="docs/codespace.png" />
+
+This is the dashboard on first start:
 
 <img width="900" alt="ESPHome Device Builder on first start (Polish interface)" src="docs/dashboard.png" />
 
@@ -89,11 +92,14 @@ api_key: "PASTE_KEY"   # generate in the terminal: openssl rand -base64 32
 ### 4. Compile and download the firmware
 
 1. Open your device in the dashboard and click **Install**.
-2. Choose **Download firmware binary**.
+2. Expand **Advanced options** and choose **Download firmware binary**.
+
+   <img width="500" alt="Advanced options, then Download firmware binary (Polish interface)" src="docs/install.png" />
+
 3. Wait for the build to finish. The first one takes longer because the ESP-IDF tools are downloaded.
 4. Choose **Factory image** and save the `.bin` file.
 
-<img width="700" alt="Choosing which file to download after the build (Polish interface)" src="docs/download.png" />
+   <img width="700" alt="Choosing which file to download after the build (Polish interface)" src="docs/download.png" />
 
 The **OTA** option is for devices that already run ESPHome.
 
