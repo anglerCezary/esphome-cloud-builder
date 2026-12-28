@@ -33,7 +33,7 @@ Wyobraź sobie, że:
 
 **Wystarczy:**
 - ✅ Przeglądarka internetowa
-- ✅ Darmowe konto na wybranej platformie (GitHub Codespaces; OMA)
+- ✅ Darmowe konto na wybranej platformie (GitHub Codespaces)
 - ✅ Połączenie z internetem
 
 To jak mieć **tymczasowy komputer do wynajęcia**, który znika po zakończeniu pracy.
@@ -44,7 +44,7 @@ To jak mieć **tymczasowy komputer do wynajęcia**, który znika po zakończeniu
 
 - ESPHome uruchamiany jest wewnątrz oficjalnego kontenera Docker
 - Obraz kontenera jest przypięty do **konkretnej wersji ESPHome**
-- W Codespaces/ONA automatycznie uruchamia się kontener z przypisanym portem 6052
+- W Codespaces automatycznie uruchamia się kontener z przypisanym portem 6052
 - ESPHome Dashboard jest dostępny w przeglądarce internetowej 
 - Firmware kompilowany jest **w całości w chmurze**
 
@@ -59,25 +59,16 @@ Nie jest wymagana żadna lokalna instalacja ESPHome, wystarczy dostęp do intern
 <img width="1916" height="920" alt="image" src="https://github.com/user-attachments/assets/9742f883-eeaa-494a-b31f-8d512443fe3a" />
 
 
-### 2. Uruchom środowisko w Ona/Gitpod
-
-Kliknij poniższy przycisk lub otwórz link w przeglądarce:
-
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/Cezar8421/esphome-gitpod)
-
-**Lub użyj linku bezpośrednio:**
-```
-https://gitpod.io/#https://github.com/Cezar8421/esphome-gitpod
-```
+> ℹ️ Gitpod/Ona nie jest już wspierane: Ona Cloud zostało wyłączone 31.10.2026.
 
 ### 2. Poczekaj na uruchomienie
 
 Automatycznie:
-- Pobierze się obraz Docker z ESPHome (v 2025.12.2)
+- Pobierze się obraz Docker z ESPHome (v 2026.12.2)
 - Uruchomi kontener z mapowaniem voluminu `/esphome`
 - Pozwoli na otwarcie strony z ESPHome Dashboard w przeglądarce pod wskazanym portem
 
-#### 3. Dodaj posiadane już pliki YAML do katalogu `esphome/` (działa drag & drop)
+### 3. Dodaj posiadane już pliki YAML do katalogu `esphome/` (działa drag & drop)
 
 Lub
 
@@ -86,29 +77,44 @@ Utwórz nowy plik w katalogu `esphome/`, np. `esphome/moj-esp32.yaml`:
 ```yaml
 esphome:
   name: moj-esp32
-  platform: ESP32
-  board: esp32dev
 
-wifi:
-  ssid: "MojaWiFi"
-  password: "mojehaslo"
+esp32:
+  variant: esp32
 
 # Enable logging
 logger:
 
 # Enable Home Assistant API
 api:
+  encryption:
+    key: !secret api_key
 
+# OTA szyfrowane tym samym kluczem co API
 ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
 ```
+
+oraz `esphome/secrets.yaml` (jest w `.gitignore`, więc hasła nie trafią do repozytorium):
+
+```yaml
+wifi_ssid: "MojaWiFi"
+wifi_password: "mojehaslo"
+api_key: "WKLEJ_KLUCZ"   # wygeneruj: openssl rand -base64 32
+```
+
 Możesz w trakcie korzystać z narzędzi deweloperskich platformy.
 
 ### 4. Skompiluj firmware
 
-- W ESPHome Dashboard kliknij na swoją konfigurację
-- Kliknij **"INSTALL"** → **"Manual download"**
-- Poczekaj na zakończenie kompilacji
-- Pobierz plik `.bin` na swój komputer
+- W ESPHome Device Builder otwórz menu swojego urządzenia
+- Wybierz **"Install"** → **"Manual download"**
+- Poczekaj na zakończenie kompilacji (pierwsza trwa dłużej, bo pobiera się ESP-IDF)
+- Wybierz format **Factory** i zapisz plik `.bin` na swoim komputerze
 
 ---
 ## 📌 Przypięcie wersji ESPHome (WAŻNE)
@@ -118,7 +124,7 @@ Ten projekt **NIE używa obrazów `latest` ani `stable`**.
 Zamiast tego wersja ESPHome jest jawnie określona w pliku `docker-compose.yml`:
 
 ```yaml
-image: ghcr.io/esphome/esphome:2025.12.2
+image: ghcr.io/esphome/esphome:2026.12.2
 ```
 
 
@@ -151,7 +157,7 @@ Dzięki temu:
 
 ### ✅ Co musisz zrobić po kompilacji
 
-Po pobraniu pliku `.bin` z Gitpod, flashowanie wykonaj lokalnie jedną z metod:
+Po pobraniu pliku `.bin` z Codespaces, flashowanie wykonaj lokalnie jedną z metod:
 
 #### Metoda 1: ESPHome Web (w przeglądarce, bez instalacji)
 1. Otwórz https://web.esphome.io w przeglądarce Chrome/Edge
@@ -172,7 +178,7 @@ Po pobraniu pliku `.bin` z Gitpod, flashowanie wykonaj lokalnie jedną z metod:
 #### Metoda 3: esptool.py (dla zaawansowanych)
 ```bash
 pip install esptool
-esptool.py --port /dev/ttyUSB0 write_flash 0x0 firmware.bin
+esptool --port /dev/ttyUSB0 write-flash 0x0 firmware.factory.bin
 ```
 
 ---
@@ -197,14 +203,8 @@ esptool.py --port /dev/ttyUSB0 write_flash 0x0 firmware.bin
 
 ## 🛠️ Rozwiązywanie problemów
 
-## Strona z Dashboard ESPHome się nie otwiera w środowisku ONA
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/bf8e0e71-3fa4-4edd-9013-a5cfb27eb2fb" />
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/d06eb8ed-a78d-41cf-bb81-ffa6bd0c3b84" />
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/69dc4bdb-41c8-4f19-a0c8-f02e94fb301e" />
-
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/b1770a48-8f74-4d88-a056-821d1e0761bf" />
-
-
+### Dashboard się ładuje, ale nie łączy (błąd 403 / WebSocket)
+Device Builder sprawdza domenę, z której się łączysz. `docker-compose.yml` ustawia ją dla Codespaces w `ESPHOME_TRUSTED_DOMAINS`. Jeśli używasz innej platformy, dopisz tam jej domenę.
 
 ### Zapytaj AI na czacie jeśli napotkasz inne problemy (błędy kompilacji, składni kodu). Podpowie co należy zmienić.
 
@@ -225,7 +225,6 @@ Pełna licencja: https://opensource.org/licenses/MIT
 - **Przykłady konfiguracji:** https://esphome.io/guides/
 - **Forum społeczności:** https://community.home-assistant.io/c/esphome
 - **Forum społeczności PL:** https://forum.arturhome.pl/
-- **Dokumentacja Ona:** https://ona.com/docs
 - **ESP_Flasher:** https://github.com/Jason2866/ESP_Flasher
 
 ---

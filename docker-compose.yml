@@ -1,8 +1,6 @@
-version: "3.9"
-
 services:
   esphome:
-    image: ghcr.io/esphome/esphome:2025.12.2
+    image: ghcr.io/esphome/esphome:2026.12.2
     container_name: esphome
     volumes:
       - ./esphome:/config
@@ -10,4 +8,7 @@ services:
       - "6052:6052"
     environment:
       - TZ=Europe/Warsaw
+      # Device Builder (ESPHome >= 2026.6) odrzuca WebSocket, gdy Origin != Host.
+      # Bez tego za proxy Codespaces dashboard może się nie połączyć (403).
+      - ESPHOME_TRUSTED_DOMAINS=${CODESPACE_NAME:-local}-6052.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev},localhost,127.0.0.1
     restart: unless-stopped
